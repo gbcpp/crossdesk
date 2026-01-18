@@ -30,4 +30,12 @@ xmake require --info "cuda 12.6.3"
 根据上述输出获取到 CUDA 的安装目录，即 installdir 指向的位置。将 CUDA_PATH 加入系统环境变量，或在终端中输入 set CUDA_PATH=path_to_cuda_installdir，重新执行 xmake b -vy crossdesk 即可。
 [Issue #6](https://github.com/kunkundi/crossdesk/issues/6)
 
+
+### Q2. 如何生成 compile_commands.json
+
+xmake 编译完成后，使用如下命令生成：
+```bash
+xmake project -k compile_commands build
+```
+
 ---
