@@ -17,6 +17,8 @@ add_rules("mode.release", "mode.debug")
 set_languages("c++17")
 set_encodings("utf-8")
 
+add_rules("plugin.compile_commands.autoupdate", {outputdir="build"})
+
 -- set_policy("build.warning", true)
 -- set_warnings("all", "extra")
 -- add_cxxflags("/W4", "/WX")
@@ -58,7 +60,7 @@ end
 
 add_packages("spdlog", "imgui", "nlohmann_json")
 
-includes("submodules", "thirdparty")
+includes("submodules", "thirdparty", "../RUT")
 
 target("rd_log")
     set_kind("object")
@@ -185,9 +187,10 @@ target("gui")
     set_kind("object")
     add_packages("libyuv", "tinyfiledialogs")
     add_defines("CROSSDESK_VERSION=\"" .. (get_config("CROSSDESK_VERSION") or "Unknown") .. "\"")
-    add_deps("rd_log", "common", "assets", "config_center", "minirtc", 
+    add_deps("rd_log", "common", "assets", "config_center", "minirtc",
         "path_manager", "screen_capturer", "speaker_capturer", 
-        "device_controller", "thumbnail", "version_checker", "tools")
+        "device_controller", "thumbnail", "version_checker", "tools", 
+        "realtime_universal_transport")
     add_files("src/gui/*.cpp", "src/gui/panels/*.cpp", "src/gui/toolbars/*.cpp",
         "src/gui/windows/*.cpp")
     add_includedirs("src/gui", "src/gui/panels", "src/gui/toolbars",

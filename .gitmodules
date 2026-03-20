@@ -1,3 +1,11 @@
 [submodule "submodules/minirtc"]
 	path = submodules/minirtc
 	url = https://github.com/kunkundi/minirtc.git
+
+[submodule "submodules/realtime_transport_protocol"]
+	path = submodules/RUT/realtime-universal-transport
+	url = git@github.com:gbcpp/realtime-universal-transport.git
+
+[submodule "submodules/RUT/rut_cpp_library"]
+	path = submodules/rut/rut_cpp_library
+	url = git@github.com:gbcpp/rut_cpp_library.git
